@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${book.title + ' | Book Manager'}">Book | Book Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a th:href="@{/}" class="navbar-brand">
+                <span>📚</span> Book Manager
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/books}">All Books</a>
+                <a th:href="@{/books/new}">+ Add Book</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <a th:href="@{/books}" style="color: var(--color-text-muted); margin-bottom: 1.5rem; display: inline-block;">
+            ← Back to All Books
+        </a>
+
+        <div class="detail-card">
+            <h2 th:text="${book.title}">Book Title</h2>
+            <div class="author" th:text="'by ' + ${book.author}">by Author Name</div>
+
+            <div class="meta-row">
+                <div th:if="${book.genre}" class="meta-item">
+                    <span class="label">Genre</span>
+                    <span class="value" th:text="${book.genre}">Fiction</span>
+                </div>
+                <div th:if="${book.publishedYear}" class="meta-item">
+                    <span class="label">Published</span>
+                    <span class="value" th:text="${book.publishedYear}">2024</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Book ID</span>
+                    <span class="value" th:text="'#' + ${book.id}">#1</span>
+                </div>
+            </div>
+
+            <div th:if="${book.description}" class="description" th:text="${book.description}">
+                Book description goes here...
+            </div>
+
+            <div class="detail-actions">
+                <a th:href="@{/books/{id}/edit(id=${book.id})}" class="btn btn-primary">✏️ Edit Book</a>
+                <a th:href="@{/books/{id}/delete(id=${book.id})}" class="btn btn-danger">🗑 Delete</a>
+                <a th:href="@{/books}" class="btn btn-secondary">← All Books</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Book Manager &mdash; Built with Spring Boot MVC &amp; Thymeleaf |
+           <a th:href="@{/h2-console}" target="_blank">H2 Console</a>
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>All Books | Book Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a th:href="@{/}" class="navbar-brand">
+                <span>📚</span> Book Manager
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/books}">All Books</a>
+                <a th:href="@{/books/new}">+ Add Book</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Flash message -->
+        <div th:if="${successMessage}" class="alert alert-success">
+            ✅ <span th:text="${successMessage}">Success</span>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1>📖 All Books</h1>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem;">
+                <span class="badge" th:text="${totalBooks + ' books'}">0 books</span>
+                <a th:href="@{/books/new}" class="btn btn-primary">+ Add New Book</a>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <form th:action="@{/books}" method="get" class="search-bar">
+            <input type="text" name="keyword" th:value="${keyword}"
+                   placeholder="🔍 Search books by title..." id="searchInput"/>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:if="${keyword}" th:href="@{/books}" class="btn btn-secondary">Clear</a>
+        </form>
+
+        <!-- Book Grid -->
+        <div th:if="${!books.isEmpty()}" class="book-grid">
+
+            <div th:each="book : ${books}" class="book-card">
+                <div class="book-card-header">
+                    <h3 th:text="${book.title}">Book Title</h3>
+                    <div class="author" th:text="'by ' + ${book.author}">by Author</div>
+                </div>
+
+                <div class="book-card-meta">
+                    <span th:if="${book.genre}" class="tag" th:text="${book.genre}">Genre</span>
+                    <span th:if="${book.publishedYear}" class="year" th:text="${book.publishedYear}">2024</span>
+                </div>
+
+                <div class="book-card-description" th:text="${book.description}">
+                    Description text...
+                </div>
+
+                <div class="book-card-actions">
+                    <a th:href="@{/books/{id}(id=${book.id})}" class="btn btn-secondary btn-sm">👁 View</a>
+                    <a th:href="@{/books/{id}/edit(id=${book.id})}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+                    <a th:href="@{/books/{id}/delete(id=${book.id})}" class="btn btn-danger btn-sm">🗑 Delete</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div th:if="${books.isEmpty()}" class="empty-state">
+            <div class="icon">📚</div>
+            <h3 th:if="${keyword}">No books found</h3>
+            <h3 th:unless="${keyword}">No books yet</h3>
+            <p th:if="${keyword}">No books match your search. Try a different keyword.</p>
+            <p th:unless="${keyword}">Start building your library by adding your first book!</p>
+            <a th:href="@{/books/new}" class="btn btn-primary">+ Add Your First Book</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Book Manager &mdash; Built with Spring Boot MVC &amp; Thymeleaf |
+           <a th:href="@{/h2-console}" target="_blank">H2 Console</a>
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle != null ? pageTitle + ' | Book Manager' : 'Book Manager'}">Book Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a th:href="@{/}" class="navbar-brand">
+                <span>📚</span> Book Manager
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/books}">All Books</a>
+                <a th:href="@{/books/new}">+ Add Book</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="container">
+        <!-- Flash message (shows after create/update/delete) -->
+        <div th:if="${successMessage}" class="alert alert-success">
+            ✅ <span th:text="${successMessage}">Success</span>
+        </div>
+
+        <!-- 
+            th:replace inserts the content from child templates here.
+            Each page (list, view, form) defines a "content" fragment.
+        -->
+        <div th:replace="~{${view} :: content}">
+            <!-- Child content goes here -->
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <p>Book Manager &mdash; Built with Spring Boot MVC &amp; Thymeleaf | 
+           <a th:href="@{/h2-console}" target="_blank">H2 Console</a>
+        </p>
+    </footer>
+
+</body>
+</html>
